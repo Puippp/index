@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quick Recipes - เมนูง่ายๆ ทำได้ในไม่กี่นาที</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    /* ========== Preserve original body styles ========== */
+    body {
+      background-color: #fffdf7;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    /* ===== Original page styles (kept) ===== */
+    nav.navbar {
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .hero-section {
+      background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1470&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 90vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 0 0 15px rgba(0,0,0,0.8);
+      overflow: hidden;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,140,0,0.85), rgba(220,53,69,0.85));
+      opacity: 0.95;
+      z-index: 1;
+      border-radius: 0 0 40% 40% / 20%;
+      animation: pulseOverlay 10s ease-in-out infinite alternate;
+    }
+    @keyframes pulseOverlay {
+      0% { opacity: 0.9; }
+      100% { opacity: 1; }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .hero-content h1 {
+      font-weight: 900;
+      font-size: 3.8rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.1;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(0,0,0,0.9);
+      animation: fadeInUp 1.2s ease forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .hero-content p {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(0,0,0,0.7);
+      animation: fadeInUp 1.6s ease forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .btn-warning {
+      font-weight: 700;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      box-shadow: 0 8px 20px rgba(255,193,7,0.7);
+      transition: all 0.3s ease;
+      animation: fadeInUp 2s ease forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .btn-warning:hover {
+      background-color: #e6ac00;
+      box-shadow: 0 12px 30px rgba(230,172,0,0.9);
+      transform: scale(1.1);
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    section.bg-light {
+      padding: 5rem 1rem 4rem;
+      text-align: center;
+    }
+    section.bg-light h2 {
+      font-weight: 800;
+      font-size: 2.8rem;
+      color: #d63333;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 0 6px #d63333;
+    }
+    section.bg-light p {
+      font-size: 1.3rem;
+      color: #444;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 500;
+    }
+
+    .why-choose-us {
+      background: #fff4e6;
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+    .why-choose-us h2 {
+      font-weight: 800;
+      font-size: 2.8rem;
+      color: #dc3545;
+      margin-bottom: 3rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 0 6px #dc3545;
+    }
+    .features { max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem; }
+    .feature { background: white; border-radius: 15px; padding: 2rem 1.5rem; width: 250px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: default; }
+    .feature:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+    .feature svg { width: 60px; height: 60px; margin-bottom: 1rem; fill: #dc3545; }
+    .feature h5 { font-weight: 700; font-size: 1.2rem; margin-bottom: 0.7rem; color: #dc3545; text-transform: uppercase; letter-spacing: 1px; }
+    .feature p { font-weight: 500; font-size: 1rem; color: #555; }
+
+    .card { border-radius: 20px; transition: transform 0.4s ease, box-shadow 0.4s ease; box-shadow: 0 6px 15px rgba(0,0,0,0.12); cursor: pointer; background: linear-gradient(135deg, #fff, #fff8f0); }
+    .card:hover { transform: translateY(-12px) scale(1.04); box-shadow: 0 15px 40px rgba(0,0,0,0.22); }
+    .card-img-top { height: 200px; object-fit: cover; border-top-left-radius: 20px; border-top-right-radius: 20px; transition: transform 0.4s ease; }
+    .card:hover .card-img-top { transform: scale(1.07); }
+    .card-body h5 { font-weight: 700; font-size: 1.4rem; color: #d63333; margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.8px; }
+    .card-body p { color: #444; font-size: 1.05rem; line-height: 1.4; }
+
+    .btn-danger { padding: 0.85rem 3rem; font-weight: 800; border-radius: 50px; box-shadow: 0 6px 20px rgba(220, 53, 69, 0.7); transition: background-color 0.3s ease, transform 0.3s ease; }
+    .btn-danger:hover { background-color: #b02a37; box-shadow: 0 10px 30px rgba(176, 42, 55, 0.9); transform: scale(1.1); }
+
+    @media (max-width: 768px) {
+      .features { flex-direction: column; align-items: center; }
+      .feature { width: 100%; max-width: 350px; }
+    }
+    @media (max-width: 576px) {
+      .hero-content h1 { font-size: 2.5rem; }
+      .hero-content p { font-size: 1.1rem; }
+    }
+
+    /* ===== Header-specific styles (scoped: qr-) ===== */
+    .qr-navbar {
+      background: linear-gradient(90deg, rgba(220,53,69,0.98), rgba(255,126,95,0.92));
+      padding: .6rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+      transition: box-shadow .22s ease, backdrop-filter .22s ease, transform .22s ease;
+      -webkit-backdrop-filter: blur(0px);
+      backdrop-filter: blur(0px);
+    }
+    .qr-navbar.qr-scrolled {
+      box-shadow: 0 12px 34px rgba(0,0,0,0.20);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .qr-brand-title { font-weight: 800; color: #fff; letter-spacing: .4px; }
+    .qr-brand-sub { font-size: .82rem; color: rgba(255,255,255,0.95); margin-top: -2px; font-weight: 600; }
+
+    .qr-logo-badge {
+      width:44px; height:44px; display:inline-grid; place-items:center; border-radius:10px;
+      font-size:1.05rem; color:#fff;
+      background: linear-gradient(135deg,#ffd166,#ef476f,#118ab2);
+      background-size:300% 300%;
+      animation: qr-logo-g 6s ease infinite;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+    }
+    @keyframes qr-logo-g {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .qr-navlist .nav-link {
+      color: rgba(255,255,255,0.98) !important;
+      font-weight: 600;
+      padding: .45rem .6rem;
+      transition: transform .15s ease, color .15s ease;
+      position: relative;
+    }
+    .qr-navlist .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      bottom: .18rem;
+      height: 3px;
+      width: 62%;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.95);
+      transform-origin: center;
+      transition: transform .18s ease;
+    }
+    .qr-navlist .nav-link:hover {
+      transform: translateY(-3px);
+      color: #fff !important;
+    }
+    .qr-navlist .nav-link:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .qr-cta-btn {
+      display:inline-block;
+      background: linear-gradient(90deg,#fff2e6,#ffd9b3);
+      color:#b02a37;
+      font-weight:800;
+      border-radius:40px;
+      padding:.5rem 1.05rem;
+      box-shadow:0 8px 20px rgba(176,42,55,0.12);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration: none;
+    }
+    .qr-cta-btn:focus, .qr-cta-btn:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow:0 22px 48px rgba(176,42,55,0.18);
+      color:#7a1f28;
+    }
+
+    .qr-typewriter {
+      border-right: 2px solid rgba(255,255,255,0.95);
+      padding-right: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      display:inline-block;
+      vertical-align: middle;
+      animation: qr-caret .9s steps(1) infinite;
+    }
+    @keyframes qr-caret { 50% { border-color: transparent; } }
+
+    @media (max-width: 767px) {
+      .navbar-brand .qr-brand-sub { display:none; }
+      .qr-cta-btn { padding:.45rem .9rem; font-size:.95rem; }
+    }
+    /* ===== End header styles ===== */
+  </style>
+</head>
+
+<body>
+  <!-- ===== Header (แทน nav เดิม) ===== -->
+  <nav class="navbar navbar-expand-lg qr-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span class="qr-logo-badge" aria-hidden="true">🍳</span>
+        <div class="qr-brand-text">
+          <div class="qr-brand-title">Quick Recipes</div>
+          <div class="qr-brand-sub">เมนูง่าย ๆ ทำได้ในไม่กี่นาที</div>
+        </div>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#qrNavbarSupportedContent"
+        aria-controls="qrNavbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="qrNavbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 qr-navlist align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link" href="recipes.html">สูตรทั้งหมด</a></li>
+          <li class="nav-item"><a class="nav-link" href="articles.html">บทความ</a></li>
+          <li class="nav-item"><a class="nav-link" href="tips.html">เทคนิคการทำอาหาร</a></li> <!-- new menu -->
+          <li class="nav-item"><a class="nav-link" href="contack.html">ติดต่อเรา</a></li>
+        </ul>
+
+        <div class="d-none d-lg-flex align-items-center ms-3">
+          <a href="#recipes" class="qr-cta-btn">เริ่มทำอาหาร</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <!-- ===== End Header ===== -->
+
+  <!-- Hero Section (with typewriter under welcome) -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1>เมนูอร่อย ทำง่ายใน 15 นาที</h1>
+      <p>
+        <span style="font-weight:700; color: #fff; text-shadow: 0 6px 18px rgba(0,0,0,0.5);">ยินดีต้อนรับ —</span>
+        <span id="qr-typewriter" class="qr-typewriter" aria-live="polite" style="margin-left:8px;"></span>
+      </p>
+      <a href="#recipes" class="btn btn-warning btn-lg">ดูสูตรอาหาร</a>
+    </div>
+  </section>
+
+  <!-- Info Section -->
+  <section class="bg-light">
+    <div class="container">
+      <h2>สูตรอาหารแนะนำ</h2>
+      <p>รวมเมนูเด็ดที่ใช้เวลาไม่เกิน 15 นาที เหมาะสำหรับทุกคนในทุกวัน</p>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="why-choose-us">
+    <h2>ทำไมต้องเลือกเรา?</h2>
+    <div class="features">
+      <div class="feature" title="รวดเร็วและง่าย">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        <h5>รวดเร็วและง่าย</h5>
+        <p>สูตรที่ไม่ซับซ้อน ใช้เวลาเตรียมแค่ 15 นาที</p>
+      </div>
+      <div class="feature" title="วัตถุดิบสดใหม่">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        <h5>วัตถุดิบสดใหม่</h5>
+        <p>เราเลือกใช้เฉพาะวัตถุดิบคุณภาพเพื่อรสชาติที่ดีที่สุด</p>
+      </div>
+      <div class="feature" title="เหมาะกับทุกคน">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        <h5>เหมาะกับทุกคน</h5>
+        <p>เมนูที่หลากหลาย ตอบโจทย์ทั้งคนทำอาหารและคนกิน</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recipes Cards -->
+  <main class="container my-5" id="recipes">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <img src="https://food.mthai.com/app/uploads/2014/12/iStock-494899370.jpg" class="card-img-top" alt="ไข่กระทะ" />
+          <div class="card-body">
+            <h5 class="card-title">ไข่กระทะ</h5>
+            <p class="card-text">เมนูเช้าง่ายๆ เพียงแค่ไข่ หมูสับ และไส้กรอก พร้อมขนมปังปิ้ง</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <img src="https://recipe.sgethai.com/wp-content/uploads/2025/04/cover-kapraow-chicken.webp" class="card-img-top" alt="ข้าวผัดกะเพรา" />
+          <div class="card-body">
+            <h5 class="card-title">ข้าวผัดกะเพราไก่</h5>
+            <p class="card-text">แค่หมูหรือไก่สับ, พริก, กระเทียม และใบกะเพรา ผัดเร็วๆ กินกับข้าวร้อน</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <img src="https://f.ptcdn.info/622/018/000/1399379958-photo-o.jpg" class="card-img-top" alt="บะหมี่ต้มยำกุ้ง" />
+          <div class="card-body">
+            <h5 class="card-title">บะหมี่ต้มยำกุ้ง</h5>
+            <p class="card-text">ใช้บะหมี่กึ่งสำเร็จรูป ใส่กุ้งสด ต้มกับเครื่องต้มยำ อร่อยง่ายในหม้อเดียว</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="recipes.html" class="btn btn-danger btn-lg">ดูสูตรเพิ่มเติม</a>
+    </div>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ===== Header JS: scroll shadow + typewriter ===== -->
+  <script>
+    // Navbar shadow / blur on scroll
+    (function(){
+      const nav = document.querySelector('.qr-navbar');
+      if(!nav) return;
+      function onScroll(){
+        if(window.scrollY > 8) nav.classList.add('qr-scrolled');
+        else nav.classList.remove('qr-scrolled');
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    // Typewriter texts (small friendly messages)
+    (function(){
+      const texts = [
+        'รวมสูตรง่าย ๆ สำหรับชีวิตยุ่ง',
+        'เมนูประหยัดเวลา แต่รสชาติไม่ปราณี',
+        'ลองทำวันนี้ — อร่อยทันใจ'
+      ];
+      const el = document.getElementById('qr-typewriter');
+      if(!el) return;
+      let tIndex = 0, charIndex = 0, forward = true;
+
+      function tick(){
+        const current = texts[tIndex];
+        if(forward){
+          charIndex++;
+          el.textContent = current.slice(0, charIndex);
+          if(charIndex === current.length){
+            forward = false;
+            setTimeout(tick, 1400);
+            return;
+          }
+        } else {
+          charIndex--;
+          el.textContent = current.slice(0, charIndex);
+          if(charIndex === 0){
+            forward = true;
+            tIndex = (tIndex + 1) % texts.length;
+          }
+        }
+        setTimeout(tick, forward ? 70 : 30);
+      }
+      tick();
+    })();
+  </script>
+</body>
+</html>

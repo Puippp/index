@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quick Recipes - ข้าวไข่เจียว</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    /* ===== Body & Font ===== */
+    body {
+      font-family: 'Kanit', sans-serif;
+      background-color: #fffdf7;
+      color: #333;
+    }
+
+    /* ===== Navbar ===== */
+    .qr-navbar {
+      background: linear-gradient(90deg, #dc3545, #ff7e5f);
+      padding: 0.6rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+    }
+    .qr-logo-badge {
+      width: 44px;
+      height: 44px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      color: #fff;
+      background: linear-gradient(135deg,#ffd166,#ef476f,#118ab2);
+      background-size: 300% 300%;
+      animation: qr-logo-g 6s ease infinite;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    @keyframes qr-logo-g {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .qr-brand-title { font-weight: 800; color: #fff; font-size: 1.3rem; }
+    .qr-brand-sub { font-size: .82rem; color: rgba(255,255,255,0.9); font-weight: 600; }
+    .qr-navlist .nav-link {
+      color: rgba(255,255,255,0.95) !important;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      position: relative;
+      transition: all 0.2s;
+    }
+    .qr-navlist .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      bottom: 0;
+      height: 3px;
+      width: 60%;
+      border-radius: 4px;
+      background: #fff;
+      transition: transform 0.25s ease;
+    }
+    .qr-navlist .nav-link:hover::after { transform: translateX(-50%) scaleX(1); }
+
+    /* ===== Recipe Container ===== */
+    main.container {
+      margin: 50px auto;
+    }
+    .recipe-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+    .recipe-img {
+      width: 100%;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      max-height: 400px;
+    }
+    .recipe-details h1 {
+      font-weight: 800;
+      font-size: 2.2rem;
+      color: #dc3545;
+      margin-bottom: 0.5rem;
+    }
+    .recipe-details p.lead {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 8px;
+    }
+    .recipe-details p.text-muted {
+      font-size: 0.95rem;
+      color: #777;
+      margin-bottom: 15px;
+    }
+    .recipe-details h4 {
+      margin-top: 25px;
+      color: #d63333;
+      font-weight: 700;
+    }
+    .recipe-details ul, .recipe-details ol {
+      margin-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* ===== Button ===== */
+    .btn-danger {
+      padding: 0.75rem 2.5rem;
+      font-weight: 700;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(220, 53, 69, 0.7);
+      transition: all 0.3s ease;
+    }
+    .btn-danger:hover {
+      background-color: #b02a37;
+      box-shadow: 0 10px 30px rgba(176, 42, 55, 0.9);
+      transform: scale(1.05);
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: linear-gradient(90deg, #ff7e5f, #dc3545);
+      text-align: center;
+      color: #fff;
+      padding: 25px 10px;
+      border-radius: 15px 15px 0 0;
+      margin-top: 50px;
+    }
+    .footer p { margin: 0.3rem 0; font-size: 0.95rem; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 992px) {
+      .recipe-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark qr-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="qr-logo-badge">🍳</span>
+        <div>
+          <div class="qr-brand-title">Quick Recipes</div>
+          <div class="qr-brand-sub">เมนูง่าย ๆ ทำได้ในไม่กี่นาที</div>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#qrNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="qrNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 qr-navlist">
+          <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link" href="recipes.html">สูตรทั้งหมด</a></li>
+          <li class="nav-item"><a class="nav-link" href="articles.html">บทความ</a></li>
+          <li class="nav-item"><a class="nav-link" href="tips.html">เทคนิคการทำอาหาร</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Recipe Detail -->
+  <main class="container my-5">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <img src="https://img.wongnai.com/p/1968x0/2020/01/01/af7cd840d00448dea1383aaecb76e25c.jpg" alt="ข้าวต้มหมูสับ" class="recipe-img shadow" />
+      </div>
+      <div class="col-lg-6">
+        <h1>ข้าวต้มหมูสับ</h1>
+        <p class="lead text-muted">เมนูเบาๆ ย่อยง่าย อร่อยซดคล่องคอ เหมาะสำหรับมื้อเช้าหรือยามไม่สบาย</p>
+        <p class="text-muted">⏱ ใช้เวลา: 15-20 นาที | 💡 ความยาก: ง่าย</p>
+
+        <h4>วัตถุดิบ</h4>
+        <ul>
+          <li>ข้าวสวยหุงสุก 1 ถ้วย</li>
+          <li>หมูสับ 150 กรัม</li>
+          <li>น้ำเปล่า 2-3 ถ้วย</li>
+          <li>กระเทียมสับ 1 ช้อนชา</li>
+          <li>ซีอิ๊วขาว 1 ช้อนโต๊ะ</li>
+          <li>รากผักชีทุบ 1 ราก</li>
+          <li>พริกไทยป่น (ตามชอบ)</li>
+          <li>ต้นหอม ผักชีซอย สำหรับโรยหน้า</li>
+          <li>ไข่ลวก (ถ้าต้องการ)</li>
+        </ul>
+
+        <h4>ขั้นตอนการทำ</h4>
+        <ol>
+          <li>ต้มน้ำให้เดือด ใส่รากผักชี กระเทียม และหมูสับ ปรุงรสด้วยซีอิ๊วขาว</li>
+          <li>คนให้หมูแตกตัว ต้มจนหมูสุกดี</li>
+          <li>ใส่ข้าวสวยลงไป ต้มจนเม็ดข้าวเริ่มบานและข้นเล็กน้อย</li>
+          <li>ชิมรส ปรุงเพิ่มตามชอบ</li>
+          <li>ตักใส่ถ้วย โรยต้นหอม ผักชี พริกไทยป่น เสิร์ฟร้อนๆ</li>
+        </ol>
+
+        <h4 class="mt-4">เคล็ดลับ</h4>
+        <p>หากต้องการให้หมูนุ่มขึ้น สามารถหมักหมูกับซีอิ๊วขาวและแป้งมันเล็กน้อยไว้ก่อนสัก 10 นาที</p>
+
+        <a href="recipes.html" class="btn btn-danger mt-4">← กลับไปดูสูตรทั้งหมด</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="mb-1">© 2025 Quick Recipes. All rights reserved.</p>
+      <p class="mb-0">สร้างโดย รัชพล และ ทรงยศ ทีมงาน Quick Recipes 🍜</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

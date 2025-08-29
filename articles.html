@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quick Recipes - เมนูง่ายๆ ทำได้ในไม่กี่นาที</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      background-color: #fffdf7;
+      font-family: 'Kanit', sans-serif;
+      color: #333;
+    }
+
+    /* Navbar */
+    .qr-navbar {
+      background: linear-gradient(90deg, rgba(220,53,69,0.98), rgba(255,126,95,0.92));
+      padding: .6rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+    }
+    .qr-logo-badge {
+      width: 44px; height: 44px; display:inline-grid; place-items:center;
+      border-radius: 10px; font-size: 1.05rem; color:#fff;
+      background: linear-gradient(135deg,#ffd166,#ef476f,#118ab2);
+      background-size: 300% 300%;
+      animation: qr-logo-g 6s ease infinite;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+    }
+    @keyframes qr-logo-g {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .qr-brand-title { font-weight: 800; color: #fff; font-size: 1.3rem; }
+    .qr-brand-sub { font-size: .82rem; color: rgba(255,255,255,0.9); font-weight: 600; }
+
+    .qr-navlist .nav-link {
+      color: rgba(255,255,255,0.95) !important;
+      font-weight: 600;
+      transition: all .2s;
+      position: relative;
+      padding: 0.5rem 1rem;
+    }
+    .qr-navlist .nav-link:hover {
+      color: #fff !important;
+    }
+    .qr-navlist .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      bottom: 0; height: 3px; width: 60%;
+      border-radius: 4px; background: #fff;
+      transition: transform .25s ease;
+    }
+    .qr-navlist .nav-link:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    /* Header Section */
+    .header-section {
+      background: linear-gradient(to right, #ffe8e0, #fff7f2);
+      padding: 80px 20px;
+      text-align: center;
+      border-bottom: 4px solid #ffb7a2;
+    }
+    .header-section h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #d63333;
+    }
+
+    /* Article Container */
+    .article-container {
+      max-width: 850px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+    .article-container img {
+      max-width: 100%;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    .article-container h2 {
+      margin-top: 30px;
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: #d63333;
+      border-left: 6px solid #ff9f80;
+      padding-left: 12px;
+    }
+    .article-container p {
+      line-height: 1.7;
+      margin-top: 15px;
+      font-size: 1.05rem;
+    }
+
+    /* Chef speech bubble */
+    .chef-speech {
+      background: #fff5f2;
+      border-left: 5px solid #ff7e5f;
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin: 20px 0;
+      font-style: italic;
+      color: #444;
+      position: relative;
+    }
+    .chef-speech::before {
+      content: "👨‍🍳";
+      position: absolute;
+      left: -35px;
+      top: 10px;
+      font-size: 1.5rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(90deg, #ff7e5f, #d63333);
+      text-align: center;
+      color: #fff;
+      padding: 25px 10px;
+      margin-top: 60px;
+      border-radius: 15px 15px 0 0;
+    }
+    .footer p {
+      margin: 0.3rem 0;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg qr-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="qr-logo-badge">🍳</span>
+        <div>
+          <div class="qr-brand-title">Quick Recipes</div>
+          <div class="qr-brand-sub">เมนูง่าย ๆ ทำได้ในไม่กี่นาที</div>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#qrNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="qrNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 qr-navlist">
+          <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link" href="recipes.html">สูตรทั้งหมด</a></li>
+          <li class="nav-item"><a class="nav-link" href="articles.html">บทความ</a></li>
+          <li class="nav-item"><a class="nav-link" href="tips.html">เทคนิคการทำอาหาร</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="header-section">
+    <h1>เคล็ดลับและบทความอาหารจากเชฟมืออาชีพ 🍳</h1>
+  </section>
+
+  <!-- Article Content -->
+  <div class="article-container">
+    <img src="https://miro.medium.com/v2/resize:fit:600/1*bI5zoBs3h9pwP39BMdb22g.jpeg" alt="บทความอาหาร">
+
+    <h2>เริ่มต้นกับการทำอาหารแบบมืออาชีพ</h2>
+    <p>การทำอาหารไม่ใช่แค่การใส่วัตถุดิบลงไปในกระทะหรือหม้อ แต่เป็นศิลปะที่ต้องใส่ใจในรสชาติ สีสัน และการจัดวางอาหารอย่างลงตัว</p>
+
+    <div class="chef-speech">
+      "สวัสดีครับทุกคน! เชฟอยากจะบอกว่า การทำอาหารคือการสร้างความสุขให้ตัวเองและคนรอบข้างครับ"
+    </div>
+
+    <h2>เทคนิคการเลือกวัตถุดิบ</h2>
+    <p>วัตถุดิบสดใหม่เป็นหัวใจสำคัญของอาหารอร่อย เลือกผัก ผลไม้ และเนื้อสัตว์ที่สดและมีคุณภาพดีที่สุด</p>
+    <div class="chef-speech">
+      "อย่าลืมตรวจสอบกลิ่นและสีของวัตถุดิบครับ ผักควรเขียวสด เนื้อควรไม่มีกลิ่นคาว"
+    </div>
+
+    <h2>การปรุงรสให้อร่อย</h2>
+    <p>การปรุงรสต้องสมดุลระหว่างเค็ม หวาน เปรี้ยว และขม เทคนิคนี้ช่วยให้รสชาติอาหารกลมกล่อมมากขึ้น</p>
+    <div class="chef-speech">
+      "เวลาปรุง ลองชิมไปเรื่อย ๆ อย่ากลัวที่จะปรับรสชาติ จนกว่าจะได้รสที่พอใจ"
+    </div>
+
+    <h2>การจัดจานอย่างมืออาชีพ</h2>
+    <p>การจัดจานไม่ใช่แค่ความสวยงาม แต่ยังช่วยกระตุ้นความอยากอาหาร การจัดสีสันและวางวัตถุดิบให้สมดุลเป็นสิ่งสำคัญ</p>
+    <div class="chef-speech">
+      "เชฟแนะนำให้ใช้ผักสดหรือสมุนไพรตกแต่งจาน จะทำให้จานอาหารน่าทานยิ่งขึ้น"
+    </div>
+
+    <h2>สรุป</h2>
+    <p>บทความนี้ให้แนวทางและเทคนิคจากเชฟ เพื่อให้คุณสามารถทำอาหารได้อร่อยและดูดี การใส่ใจวัตถุดิบ การปรุงรส และการจัดจานจะช่วยให้คุณเป็นเชฟมืออาชีพในครัวของตัวเอง</p>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="mb-1">© 2025 Quick Recipes. All rights reserved.</p>
+      <p class="mb-0">สร้างโดย รัชพล และ ทรงยศ ทีมงาน Quick Recipes 🍜</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

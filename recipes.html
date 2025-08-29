@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quick Recipes - เมนูง่ายๆ ทำได้ในไม่กี่นาที</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      background-color: #fffdf7;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    /* Navbar */
+    .qr-navbar {
+      background: linear-gradient(90deg, rgba(220,53,69,0.98), rgba(255,126,95,0.92));
+      padding: .6rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+      transition: box-shadow .22s ease, backdrop-filter .22s ease;
+    }
+    .qr-navbar.qr-scrolled {
+      box-shadow: 0 12px 34px rgba(0,0,0,0.2);
+      backdrop-filter: blur(6px);
+    }
+    .qr-logo-badge {
+      width: 44px; height: 44px; display:inline-grid; place-items:center;
+      border-radius: 10px; font-size: 1.05rem; color:#fff;
+      background: linear-gradient(135deg,#ffd166,#ef476f,#118ab2);
+      background-size: 300% 300%;
+      animation: qr-logo-g 6s ease infinite;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+    }
+    @keyframes qr-logo-g {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .qr-brand-title { font-weight: 800; color: #fff; }
+    .qr-brand-sub { font-size: .82rem; color: rgba(255,255,255,0.95); font-weight: 600; }
+    .qr-navlist .nav-link {
+      color: rgba(255,255,255,0.95) !important;
+      font-weight: 600;
+      transition: all .2s;
+      position: relative;
+    }
+    .qr-navlist .nav-link::after {
+      content: ""; position: absolute;
+      left: 50%; transform: translateX(-50%) scaleX(0);
+      bottom: 0; height: 3px; width: 60%;
+      border-radius: 4px; background: #fff;
+      transition: transform .2s ease;
+    }
+    .qr-navlist .nav-link:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+    .qr-cta-btn {
+      display:inline-block;
+      background: linear-gradient(90deg,#fff2e6,#ffd9b3);
+      color:#b02a37; font-weight:800;
+      border-radius:40px; padding:.5rem 1.05rem;
+      box-shadow:0 8px 20px rgba(176,42,55,0.12);
+      text-decoration: none;
+      transition: all .2s ease;
+    }
+    .qr-cta-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow:0 22px 48px rgba(176,42,55,0.18);
+      color:#7a1f28;
+    }
+
+    /* Video Header */
+    .video-header {
+      position: relative;
+      height: 75vh;
+      overflow: hidden;
+    }
+    .video-header video {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .video-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.45);
+    }
+    .video-content {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      text-align: center; color: #fff;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+    }
+    .video-content h1 {
+      font-weight: 900; font-size: 3rem; margin-bottom: 1rem;
+    }
+    .video-content p { font-size: 1.3rem; }
+
+    /* Cards */
+    .card {
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform .4s ease, box-shadow .4s ease;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    }
+    .card-img-top {
+      height: 200px;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .card:hover .card-img-top {
+      transform: scale(1.08);
+    }
+    .card-body h5 {
+      font-weight: 700; font-size: 1.3rem;
+      color: #d63333; margin-bottom: .5rem;
+    }
+    .btn-danger {
+      border-radius: 50px; font-weight: 700;
+      transition: all .3s ease;
+    }
+    .btn-danger:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(220,53,69,0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg qr-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="qr-logo-badge">🍳</span>
+        <div>
+          <div class="qr-brand-title">Quick Recipes</div>
+          <div class="qr-brand-sub">เมนูง่าย ๆ ทำได้ในไม่กี่นาที</div>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#qrNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="qrNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 qr-navlist">
+          <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link" href="recipes.html">สูตรทั้งหมด</a></li>
+          <li class="nav-item"><a class="nav-link" href="articles.html">บทความ</a></li>
+          <li class="nav-item"><a class="nav-link" href="tips.html">เทคนิคการทำอาหาร</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+        <div class="d-none d-lg-flex ms-3">
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Video Header -->
+  <section class="video-header">
+    <video autoplay muted loop playsinline>
+      <source src="ASSETS/vid/snaptik_7192194451119394075 (1).mp4" type="video/mp4">
+      เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+    </video>
+    <div class="video-overlay"></div>
+    <div class="video-content">
+      <h1>สูตรอาหารทั้งหมด</h1>
+      <p>รวมเมนูอร่อยง่ายๆ ที่คุณสามารถทำเองได้ภายในไม่กี่นาที</p>
+    </div>
+  </section>
+
+  <!-- Recipes Grid -->
+  <main class="container my-5" id="recipes">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+      <!-- ใส่การ์ดตามที่จัดเรียงไว้ -->
+      <!-- Recipe 1: ไข่กระทะ -->
+      <div class="col">
+        <div class="card h-100">
+          <img src="https://www.anchordairy.com/th/th/recipes/savoury-food/anchor-fried-eggs/_jcr_content/root/container/container/container/image.coreimg.jpeg/1684926038389/anchor-fried-eggs.jpeg" class="card-img-top" alt="ไข่กระทะ">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">ไข่กระทะ</h5>
+            <p class="card-text flex-grow-1">เมนูเช้าง่ายๆ เพียงแค่ไข่ หมูสับ และไส้กรอก</p>
+            <a href="menu01.html" class="btn btn-danger mt-auto">ดูรายละเอียด</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipe 2: ข้าวผัดกะเพรา -->
+      <div class="col">
+        <div class="card h-100">
+          <img src="https://www.maggi.co.th/sites/default/files/styles/home_stage_1500_700/public/srh_recipes/628fbf0574c4c0c08aa4eb826f9ca20c.jpg" class="card-img-top" alt="กะเพราไก่">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">ข้าวผัดกะเพรา</h5>
+            <p class="card-text flex-grow-1">ผัดหมูหรือไก่กับพริก กระเทียม และใบกะเพรา</p>
+            <a href="menu02.html" class="btn btn-danger mt-auto">ดูรายละเอียด</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipe 3: ต้มยำกุ้ง -->
+      <div class="col">
+        <div class="card h-100">
+          <img src="https://media-cdn.tripadvisor.com/media/photo-s/16/9f/6a/ff/img-20190219-105112-largejpg.jpg" class="card-img-top" alt="บะหมี่ต้มยำกุ้ง">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">บะหมี่ต้มยำกุ้ง</h5>
+            <p class="card-text flex-grow-1">เมนูรสจัดจ้านจากกุ้งสด มะนาว และเส้นบะหมี่</p>
+            <a href="menu03.html" class="btn btn-danger mt-auto">ดูรายละเอียด</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipe 4 -->
+      <div class="col">
+        <div class="card h-100">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.YCtyVx_vOOkiJJTgJgsZVQHaD4" class="card-img-top" alt="ผัดซีอิ๊วหมู">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">ผัดซีอิ๊วหมู</h5>
+            <p class="card-text flex-grow-1">เส้นใหญ่ผัดกับหมูและคะน้า ปรุงรสซีอิ๊วดำ</p>
+            <a href="menu04.html" class="btn btn-danger mt-auto">ดูรายละเอียด</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipe 5 -->
+      <div class="col">
+        <div class="card h-100">
+          <img src="https://images.deliveryhero.io/image/fd-th/LH/ae5r-hero.jpg" class="card-img-top" alt="ข้าวไข่เจียว">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">ข้าวไข่เจียว</h5>
+            <p class="card-text flex-grow-1">เมนูง่ายสุดคลาสสิก กินกับข้าวสวยร้อนๆ</p>
+            <a href="menu05.html" class="btn btn-danger mt-auto">ดูรายละเอียด</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipe 6 -->
+      <div class="col">
+        <div class="card h-100">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.vBKlE8s2Ir4ZxFiNQwWg0wHaGH" class="card-img-top" alt="ข้าวต้มหมูสับ">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">ข้าวต้มหมูสับ</h5>
+            <p class="card-text flex-grow-1">ข้าวต้มร้อนๆ กับหมูสับ โรยกระเทียมเจียว</p>
+            <a href="menu06.html" class="btn btn-danger mt-auto">ดูรายละเอียด</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipe 7 -->
+      <div class="col">
+        <div class="card h-100">
+          <img src="https://2.bp.blogspot.com/-uFNwd8x8q2U/U5m4w3WomcI/AAAAAAAAFcA/omSqjWBRDcg/s1600/spaghetti-carbonara5.jpg" class="card-img-top" alt="สปาเก็ตตี้คาโบนารา">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">สปาเก็ตตี้คาโบนารา</h5>
+            <p class="card-text flex-grow-1">สปาเก็ตตี้ครีมมี่กับเบคอนและชีส</p>
+            <a href="menu07.html" class="btn btn-danger mt-auto">ดูรายละเอียด</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipe 8 -->
+      <div class="col">
+        <div class="card h-100">
+          <img src="https://img.wongnai.com/p/1920x0/2017/09/12/21c80cb8b51646aeb503c81decdcf2a4.jpg" class="card-img-top" alt="ไข่ตุ๋น">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">ไข่ตุ๋น</h5>
+            <p class="card-text flex-grow-1">ไข่เนื้อนุ่ม หอมอร่อย โรยต้นหอม</p>
+            <a href="menu08.html" class="btn btn-danger mt-auto">ดูรายละเอียด</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipe 9 -->
+      <div class="col">
+        <div class="card h-100">
+          <img src="https://www.mitrpholsugar.com/wp-content/uploads/2021/12/nov21982-1-scaled.jpg" class="card-img-top" alt="ยำวุ้นเส้น">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">ยำวุ้นเส้น</h5>
+            <p class="card-text flex-grow-1">เมนูยำสุดแซ่บกับกุ้ง หมูสับ และวุ้นเส้น</p>
+            <a href="menu09.html" class="btn btn-danger mt-auto">ดูรายละเอียด</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect
+    window.addEventListener("scroll", () => {
+      const nav = document.querySelector(".qr-navbar");
+      nav.classList.toggle("qr-scrolled", window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>
